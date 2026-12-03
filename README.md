@@ -3,92 +3,52 @@
 Droidian
 ========
 
-Droidian is a GNU/Linux distribution based on top of Mobian, a Debian-based distribution for mobile devices. The goal of Droidian is to be able to run Mobian on Android phones.
+Droidian is a GNU/Linux distribution based on top of Mobian, a Debian-based distribution for mobile devices. The goal of Droidian is to be able to run Mobian on Android phones.  
 
-This repository is the canonical place to get Droidian images.
+This repository is the canonical place to get Droidian Vayu images.
 
-# Which image to get?
+# About Wiki
+The [wiki](https://github.com/droidian-vayu/device-page/wiki) have lot of useful info and advanced installation way.  
+For beginning we recommend to follow the installation guide here.  
 
-There are two different types of images:
+# CAUTION 
+**Note that installing Droidian need to flash you phone and remove all existing data, you cannot recover files from userdata afterwards!**  
+For advanced users it exists some ways to make multi partition and to install other OS, or other Droidian installations on the same phone.  
 
-* Fastboot-flashable image
-* Recovery-flashable zipfile
+Installation guide
+========
+Do not use usb 3.0 ports for flashing, it can lead to problems  
 
-Fastboot-flashable images are, instead, the recommended way to install Droidian. These images are device specific, so if you want one for your device you should create one yourself.  
-Fastboot-flashable images support Full Disk Encryption, and make use of the whole userdata partition.
+The default password is - 1234  
 
-The recovery flashable zipfile needs to be flashed via a suitable Android recovery (such as TWRP). Recovery flashable zipfiles are generic, and are useful to test drive Droidian or in early device porting stages.  
-You should pick up the correct zipfile for your specific device:
+## The recommended way
+For installing Droidian 101 with Miui vendor (Option : 2 on the Wiki)   
+Fastboot-flashable images are the recommended way to install Droidian.  
+Fastboot-flashable image is device-specific, supports Full Disk Encryption, and makes use of the whole userdata partition.  
 
-* Device with an Android 9 vendor: api28
-* Device with an Android 10 vendor: api29
-* Device with an Android 11 vendor: api30
+## Expected:
+* [Unlocked bootloader](https://forum.xda-developers.com/t/guide-unlock-root-how-to-unlock-bootloader-flash-arrowos-v11-0-rom-and-root-xiaomi-poco-x3-pro.4267623/)
+* Installed fastboot (like with [TWRP](https://dl.twrp.me/vayu/) or [OrangeFox](https://orangefox.download/device/61310755bb6a91af6a656d0d))
+* Installed Android 11 firmware for Poco X3 Pro: https://xmfirmwareupdater.com/miui/vayu/stable/V12.5.9.0.RJUMIXM/ - NOTE : We need this particular version.
 
-If you're in doubt, and there is a fastboot-flashable image available for your device, it's recommended to use that.
+## Installation:
 
-## Recovery-flashable zipfile: bundles
+1. Download and extract latest rootfs image - [droidian-UNOFFICIAL-phosh-phone-xiaomi_vayu-api30-arm64-XXXXXXX.zip](https://github.com/droidian-vayu/droidian-images/releases/latest)
+2. Reboot your phone to fastbootd (*not* the regular fastboot, you can access fastbootD by running `fastboot reboot fastboot` while already having the phone in regular fastboot mode (or, if you have TWRP/OrangeFox installed - "Reboot to fastboot" button actually makes the phone go into fastbootD)
+3. Go to extracted directory (on the computer) from the downloaded image and run flash_all_except_vendor.sh script - `./flash_all_except_vendor.sh` in linux (you may need to run it with sudo) and flash_all_except_vendor.bat in Windows
+4. Just wait till the process ends, the phone will reboot. The Droidian logo will appear for some time and disappear - wait and do not press anything until you see the lockscreen.
 
-Recovery flashable zipfiles support the addition of *bundles*, which allow to add functionality directly during the flashing process.
+## ❗ After install ❗
+After successful installation you might want to change password, turn on encryption, of course turn the mobile data on. You can find useful hacks and instructions in the following section.
 
-Currently available bundles:
+You need to install few more packages : 
 
-* Devtools: Useful development tools for porters, not available in nightlies as they're embedded in the rootfs
-* Adaptation bundle: Device specific bundle (containing kernel, device-specific settings, etc)
+`sudo apt install libdroid-hal-lights droidian-quirks-firefox-gpu adaptation-xiaomi-vayu-miui-vendor adaptation-xiaomi-vayu-miui-vendor-configs`
+   
+Phoc has some random bugs, that have not been solved in Droidian repo, so you could install the corrected one :   
 
-**Keep in mind that is still recommended using fastboot-flashable images if available for your device.**
+`wget https://github.com/droidian-vayu/droidian-phoc/releases/download/latest/phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`
 
-# Fastboot-flashable image: installation instructions
+`sudo dpkg -i phoc_0.47.0-1.git20261106162237.87a8083.next.phosh.0.47_arm64.deb`   
 
-## Preparations
-
-If your device is A/B device, it is necessary to have both slots on same Android version.
-
-Ensure you have `fastboot` installed.
-
-## Installation
-
-Extract the downloaded archive, then run:
-
-```
-./flash_all.sh
-```
-
-You might need to execute that at root depending on how your system is configured.
-
-## Finalizing installation
-
-The device will reboot automatically. When the device has booted, you can unlock the device with the default passcode `1234`.
-
-# Recovery-flashable zipfile: installation instructions
-
-## Preparations
-
-If your device is A/B device, it is necessary to have both slots on same Android version.
-
-Then, boot your favourite Android recovery.
-
-## Installation
-
-From recovery open adb sideload mode (under advanced on TWRP) and run following commands on your computer replacing `ARCH_YYYYMMDD` with the version of Droidian and `vendor-device` with the vendor and device codenames:
-
-* `adb sideload droidian-OFFICIAL-phosh-phone-rootfs-apiXX-ARCH-VERSION_DATE.zip`
-
-If you want to sideload devtools:
-
-* `adb sideload droidian-devtools-ARCH_YYYYMMDD.zip`
-
-If you want to sideload an adaptation bundle:
-
-* `adb sideload droidian-adapatation-vendor-device-ARCH_YYYYMMDD.zip`
-
-Note that you have to restart the sideload mode by tapping back and starting sideload again before every `adb sideload command`.
-
-## Finalizing installation
-
-Now, you have to reboot the device. It should boot to phosh (a graphical user interface used by Droidian) after rebooting once more automatically. When the device has booted, you can unlock the device with the default passcode `1234`.
-
-## Troubleshooting
-
-If the image does not boot and your userdata is not an ext4 partition, you might try formatting it. **Note that this is a destructive operation, you cannot recover files from userdata afterwards!**
-
-* `fastboot format:ext4 userdata`
+It is hosted on our Vayu Github and built by Github.   
