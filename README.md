@@ -9,11 +9,11 @@ This repository is the canonical place to get Droidian Vayu images.
 
 # About Vayu ports :
 Today we have 3 working options :
-1) Conventional, more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)
-2) The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor - **Stable** and **working** - **Current supported**
-3) The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel LTS 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
+1) The **current supported** port : The replacement of Droidian/Sailfish vendor with MIUI 12.5.9.0 : Droidian 101 + kernel 4.14-190 + MIUI 12.5.9.0 Vendor + Adaptations for Miui - **Stable** and **working**
+2) The new kernel with MIUI 12.5.9.0 vendor : Droidian 101 + kernel **LTS** 4.14-355 + MIUI 12.5.9.0 Vendor + New adaptations - Stable today, but keeping it for advanced users.
+3) Conventional (but **DEPRECIATED**), more stable and tested but with less features and with **call volume issues** : Droidian 101 + kernel 4.14-190 + Droidian/Sailfish Vendor (it's still possible but depreciated)   
       
-This Readme explain how to install the option 2 (current supported). Other options are detailed on the Wiki. 
+This Readme explain how to install the option 1 (current supported). Other options are detailed on the Wiki. 
 
 # About Wiki
 The [wiki](https://github.com/droidian-vayu/device-page/wiki) have lot of useful info and advanced installation way.  
@@ -30,7 +30,7 @@ Do not use usb 3.0 ports for flashing, it can lead to problems
 The default password is - 1234  
 
 ## The recommended way
-For installing Droidian 101 with Miui vendor (Option : 2 on the Wiki)   
+For installing Droidian 101 with Miui vendor (Option : 1 on the Wiki)   
 Fastboot-flashable images are the recommended way to install Droidian.  
 Fastboot-flashable image is device-specific, supports Full Disk Encryption, and makes use of the whole userdata partition.  
 
