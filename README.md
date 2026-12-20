@@ -19,6 +19,9 @@ This Readme explain how to install the option 1 (current supported). Other optio
 The [wiki](https://github.com/droidian-vayu/device-page/wiki) have lot of useful info and advanced installation way.  
 For beginning we recommend to follow the installation guide here.  
 
+# Features & Usability
+Features & Usability are [here](https://github.com/droidian-vayu/device-page/wiki) at the top of the Wiki.  
+
 # CAUTION 
 **Note that installing Droidian need to flash you phone and remove all existing data, you cannot recover files from userdata afterwards!**  
 For advanced users it exists some ways to make multi partition and to install other OS, or other Droidian installations on the same phone.  
